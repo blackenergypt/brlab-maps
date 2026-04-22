@@ -1,0 +1,428 @@
+:root {
+    --primary: #c9a050;
+    --bg-glass: rgba(15, 15, 20, 0.7);
+    --border-glass: rgba(255, 255, 255, 0.1);
+    --text-main: #ffffff;
+    --text-muted: rgba(255, 255, 255, 0.6);
+    --font-family: 'Outfit', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    background: #000;
+    font-family: var(--font-family);
+    color: var(--text-main);
+}
+
+#map {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 100%;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 30px;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.brand { color: var(--primary); }
+.sub { color: #fff; opacity: 0.8; }
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg-glass);
+    backdrop-filter: blur(10px);
+    padding: 8px 16px;
+    border-radius: 50px;
+    border: 1px solid var(--border-glass);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.header-left {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+    pointer-events: auto;
+}
+
+.pulse {
+    width: 8px;
+    height: 8px;
+    background: #ff4d4d;
+    border-radius: 50%;
+    box-shadow: 0 0 0 0 rgba(255, 77, 77, 0.7);
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 77, 77, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(255, 77, 77, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 77, 77, 0); }
+}
+
+.info-panel {
+    background: var(--bg-glass);
+    backdrop-filter: blur(20px);
+    width: 360px;
+    padding: 30px;
+    border-radius: 24px;
+    border: 1px solid var(--border-glass);
+    pointer-events: auto;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    align-self: flex-start;
+    margin-top: 100px; /* Space for the absolute header */
+}
+
+.search-container {
+    display: flex;
+    gap: 10px;
+    background: var(--bg-glass);
+    backdrop-filter: blur(10px);
+    padding: 8px;
+    border-radius: 16px;
+    border: 1px solid var(--border-glass);
+    width: 320px;
+    transition: all 0.5s ease;
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: auto;
+}
+
+.search-container input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #fff;
+    padding: 10px 15px;
+    font-family: var(--font-family);
+    outline: none;
+}
+
+.search-container button {
+    width: 60px;
+    padding: 8px;
+}
+
+.controls-right {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end; /* Align to the right edge */
+    gap: 12px;
+    pointer-events: auto;
+    z-index: 100;
+}
+
+.icon-btn {
+    background: var(--bg-glass);
+    backdrop-filter: blur(10px);
+    width: 44px;
+    height: 44px;
+    border-radius: 12px; /* Changed to match mapbox controls */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border-glass);
+    color: var(--primary);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Mapbox Control Customization */
+.mapboxgl-ctrl-group {
+    background: var(--bg-glass) !important;
+    backdrop-filter: blur(10px) !important;
+    border: 1px solid var(--border-glass) !important;
+    border-radius: 12px !important;
+    overflow: hidden;
+    margin: 0 !important; /* Remove margin, alignment handled by container */
+    width: 44px !important;
+}
+
+.mapboxgl-ctrl-group button {
+    border-bottom: 1px solid var(--border-glass) !important;
+    width: 44px !important;
+    height: 44px !important;
+}
+
+.icon-btn:hover {
+    background: var(--primary);
+    color: #000;
+    transform: scale(1.1);
+}
+
+.layers-control {
+    position: absolute;
+    bottom: 80px; /* Above footer */
+    left: 30px;
+    background: var(--bg-glass);
+    backdrop-filter: blur(20px);
+    padding: 15px;
+    border-radius: 20px;
+    border: 1px solid var(--border-glass);
+    pointer-events: auto;
+    transition: all 0.5s ease;
+    z-index: 100;
+}
+
+.layers-title {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.ui-hidden .info-panel,
+.ui-hidden .header-left,
+.ui-hidden .search-container,
+.ui-hidden footer,
+.ui-hidden .layers-control {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(20px);
+}
+
+.ui-hidden .icon-btn {
+    opacity: 0.5;
+}
+
+.ui-hidden .icon-btn:hover {
+    opacity: 1;
+}
+
+h1 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.coordinates {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-family: monospace;
+    margin-bottom: 24px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid var(--border-glass);
+}
+
+.label {
+    display: block;
+    font-size: 10px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+}
+
+.value {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.style-selector {
+    display: flex;
+    gap: 8px;
+}
+
+.style-btn {
+    padding: 10px 15px !important;
+    font-size: 11px !important;
+    border-radius: 10px !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid var(--border-glass) !important;
+    color: var(--text-muted) !important;
+    width: auto !important;
+}
+
+.primary-btn, .secondary-btn {
+    width: 100%;
+    padding: 16px;
+    border-radius: 12px;
+    border: none;
+    font-family: var(--font-family);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.primary-btn {
+    background: var(--primary);
+    color: #000;
+}
+
+.primary-btn:hover {
+    background: #e0b460;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(201, 160, 80, 0.3);
+}
+
+.secondary-btn {
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    border: 1px solid var(--border-glass);
+}
+
+.secondary-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.style-btn.active {
+    background: var(--primary) !important;
+    color: #000 !important;
+}
+
+/* Monitoring Toggle */
+.monitoring-toggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border-glass);
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 40px;
+    height: 22px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(255, 255, 255, 0.1);
+    transition: .4s;
+    border-radius: 34px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: var(--primary);
+}
+
+input:checked + .slider:before {
+    transform: translateX(18px);
+}
+
+.secondary-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+footer {
+    font-size: 10px;
+    color: var(--text-muted);
+    text-align: center;
+    pointer-events: auto;
+}
+
+/* Mapbox Control Customization */
+.mapboxgl-ctrl-group {
+    background: var(--bg-glass) !important;
+    backdrop-filter: blur(10px) !important;
+    border: 1px solid var(--border-glass) !important;
+    border-radius: 12px !important;
+    overflow: hidden;
+    margin: 0 !important; 
+}
+
+.mapboxgl-ctrl-group button {
+    border-bottom: 1px solid var(--border-glass) !important;
+    width: 44px !important;
+    height: 44px !important;
+}
+
+.mapboxgl-ctrl-group button span {
+    filter: invert(1);
+}
+
+.mapboxgl-ctrl-logo, .mapboxgl-ctrl-attrib {
+    display: none !important;
+}
+
+.ui-hidden .mapboxgl-ctrl-group {
+    opacity: 0;
+    pointer-events: none;
+}

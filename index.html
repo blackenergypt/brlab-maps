@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BRLab - Monitoramento Satélite</title>
+    <link
+      href="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="map"></div>
+
+    <div class="overlay">
+      <div class="header-left">
+        <div class="logo">
+          <span class="brand">BR</span><span class="sub">LAB</span>
+        </div>
+        <div class="status">
+          <span class="pulse"></span>
+          LIVE SATELLITE
+        </div>
+      </div>
+
+      <div class="search-container">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Coordenadas ou Localização..."
+        />
+        <button id="search-btn">IR</button>
+      </div>
+
+      <div class="controls-right">
+        <button id="toggle-ui" class="icon-btn" title="Esconder/Mostrar UI">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path
+              d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <main class="info-panel" id="info-panel">
+        <div class="monitoring-toggle">
+          <span style="font-size: 12px; font-weight: 600; letter-spacing: 1px;">MONITORAMENTO ATIVO</span>
+          <label class="switch">
+            <input type="checkbox" id="monitoring-switch" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="location-details">
+          <h1>Monitoramento de Área</h1>
+          <p class="coordinates" id="current-coords">
+            LAT: -3.718140 | LNG: -53.727503
+          </p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="label">Zoom Level</span>
+            <span class="value" id="zoom-val">15.00</span>
+          </div>
+          <div class="stat-card">
+            <span class="label">Bearing</span>
+            <span class="value" id="bearing-val">0°</span>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button id="re-center" class="primary-btn">RE-CENTRALIZAR</button>
+          <button id="toggle-3d" class="secondary-btn">MODO 3D</button>
+        </div>
+      </main>
+
+      <div class="layers-control">
+        <div class="layers-title">CAMADAS DO MAPA</div>
+        <div class="style-selector">
+          <button class="style-btn active" data-style="satellite-v9">Satélite</button>
+          <button class="style-btn" data-style="satellite-streets-v12">Híbrido</button>
+          <button class="style-btn" data-style="dark-v11">Escuro</button>
+          <button class="style-btn" data-style="streets-v12">Ruas</button>
+        </div>
+      </div>
+
+      <footer>
+        <p>
+          &copy; 2026 BRLab Maps. Todos os direitos reservados. Developer:
+          <a href="https://brlab.pt" target="_blank"
+            ><span style="color: #c9a050; text-decoration: none"
+              >Bruno Ribeiro</span
+            ></a
+          >
+        </p>
+      </footer>
+    </div>
+
+    <script src="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
